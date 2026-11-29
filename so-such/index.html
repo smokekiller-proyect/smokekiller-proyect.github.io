@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So or Such? · Emphasize qualities in English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--ink:#16211C;--muted:#4A5A51;--bg:#F4F7F5;--card:#FFFFFF;--line:#D5DED8;--green:#2F9E5B;--green-d:#1F6B3E;--blue:#2B7BD6;--blue-d:#1D5FAE;--red:#C8443E;--amber:#E0A23A;--so:#2B7BD6;--such:#B5468C}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+.app{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:14px 28px;background:var(--ink);color:#fff;position:relative;z-index:4}
+.brand{background:none;border:none;color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;padding:6px 4px;min-height:44px;margin-right:6px}
+.brand .s1{color:#7FC3FF}.brand .s2{color:#F2A6D8}
+nav.top{display:flex;flex-wrap:wrap;gap:6px}
+nav.top button{background:transparent;color:#C9D6CE;border:1px solid transparent;border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600;min-height:44px}
+nav.top button[aria-current="page"]{background:#fff;color:var(--ink)}
+nav.top button:hover{border-color:#5E7468}
+main{flex:1 1 auto;width:100%;max-width:1200px;margin:0 auto;padding:36px 28px 20px}
+.eyebrow{font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green-d)}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(44px,6.4vw,88px);line-height:1;margin:12px 0 0;letter-spacing:-.01em}
+h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,4vw,50px);line-height:1.08;margin:10px 0 0}
+h3{font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,2.8vw,34px);margin:8px 0 0}
+.lead{font-size:clamp(19px,2vw,24px);line-height:1.45;color:var(--muted);max-width:860px;margin:16px 0 0}
+.so{color:var(--so)} .such{color:var(--such)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{border:none;border-radius:14px;padding:14px 26px;font-size:18px;font-weight:700;min-height:52px;background:var(--ink);color:#fff}
+.btn:hover{background:#2C3D34}
+.btn.green{background:var(--green)}.btn.green:hover{background:var(--green-d)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:26px}
+.sec{margin-top:46px}
+.hint{font-size:15px;color:var(--muted);margin-top:10px}
+.es{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;background:#FFF6E5;color:#6B4A12;font-size:14px;font-weight:600}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+.bigwords{position:relative;height:300px;border-radius:28px;background:linear-gradient(135deg,#E7F1FB,#F7E6F1);overflow:hidden;border:1.5px solid var(--line)}
+.bw{position:absolute;font-family:'Space Grotesk',sans-serif;font-weight:700;animation:bwFloat 6s ease-in-out infinite}
+@keyframes bwFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+.bw.a{left:8%;top:18%;font-size:110px;color:var(--so)}
+.bw.b{right:8%;top:40%;font-size:96px;color:var(--such);animation-delay:-2s}
+.bw.c{left:22%;bottom:8%;font-size:38px;color:var(--ink);animation-delay:-4s;background:#fff;padding:6px 16px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.bw.d{right:12%;top:8%;font-size:28px;color:var(--green-d);animation-delay:-1s}
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:20px}
+.rule{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:24px;position:relative;overflow:hidden}
+.rule .tag{display:inline-block;padding:4px 12px;border-radius:999px;color:#fff;font-weight:700;font-size:14px;letter-spacing:.06em}
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-weight:700;font-size:18px}
+.chip{padding:8px 14px;border-radius:12px;background:#EEF2EF;border:1.5px solid var(--line)}
+.chip.so{background:#E7F1FB;border-color:#A9CBEE;color:var(--blue-d)}
+.chip.such{background:#F7E6F1;border-color:#E2A9CD;color:#8E2F6B}
+.chip.art{background:#FFF1D6;border-color:#EDCB86;color:#7A4E00}
+.plus{color:var(--muted);font-weight:700}
+.ex{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.ex li{font-size:19px;line-height:1.45}
+.ex b.so{color:var(--so)} .ex b.such{color:var(--such)}
+.mist{width:100%;border-collapse:collapse;margin-top:16px;font-size:18px;background:#fff;border-radius:18px;overflow:hidden}
+.mist th,.mist td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left}
+.mist th{background:#16211C;color:#fff;font-size:15px;letter-spacing:.06em}
+.bad{color:var(--red);text-decoration:line-through;text-decoration-thickness:2px}
+.good{color:var(--green-d);font-weight:700}
+/* builder */
+.builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;margin-top:18px}
+@media (max-width:860px){.builder{grid-template-columns:1fr}}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pick button{padding:10px 16px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:17px;min-height:46px;color:var(--ink)}
+.pick button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+.out{display:flex;flex-direction:column;gap:14px}
+.sent{padding:20px 22px;border-radius:18px;font-size:clamp(22px,2.6vw,32px);font-family:'Space Grotesk',sans-serif;line-height:1.25;animation:pop .35s ease-out}
+.sent.s1{background:#E7F1FB}.sent.s2{background:#F7E6F1}.sent.s3{background:#16211C;color:#fff}
+.sent small{display:block;font-family:Inter,sans-serif;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px;letter-spacing:.04em}
+.sent.s3 small{color:#9FB3A8}
+@keyframes pop{from{transform:scale(.96);opacity:.4}to{transform:none;opacity:1}}
+/* quick check */
+.qc{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.qci{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:20px;padding:14px 18px;border-radius:16px;background:#fff;border:1.5px solid var(--line)}
+.qci button{padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:700;min-height:44px;color:var(--ink)}
+.qci button.ok{border-color:var(--green);background:#E6F4EC}
+.qci button.no{border-color:var(--red);background:#FBEBEB}
+.qci .fb{font-size:15px;font-weight:600}
+/* play */
+.join{margin-top:26px;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.join label{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:17px;flex:1 1 280px;max-width:460px}
+.join input{font:600 22px Inter,sans-serif;padding:14px 18px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);min-height:56px}
+.join input:focus{outline:3px solid var(--blue);outline-offset:2px}
+.progress{height:8px;border-radius:4px;background:#DDE5E0;margin-top:16px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--green);transition:width .3s}
+.big-q{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,3.4vw,44px);line-height:1.2;margin:18px 0 0}
+.blank{display:inline-block;min-width:110px;border-bottom:4px solid var(--ink);text-align:center}
+.qtype{display:inline-block;margin-top:14px;padding:5px 12px;border-radius:999px;background:#EEF2EF;font-size:14px;font-weight:700;color:var(--muted)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:22px}
+.opt{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:#fff;border:2px solid var(--line);font-size:clamp(19px,2vw,24px);font-weight:600;text-align:left;color:var(--ink);width:100%}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt .l{flex:0 0 44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:22px;color:#fff}
+.opt.right{border-color:var(--green);background:#E6F4EC}
+.opt.wrong{border-color:var(--red);background:#FBEBEB}
+.opt.dim{opacity:.45}
+.opt:disabled{cursor:default}
+.verdict{font-family:'Space Grotesk',sans-serif;font-size:26px;margin:20px 0 0}
+.verdict.ok{color:var(--green-d)}.verdict.no{color:var(--red)}
+.explain{margin-top:12px;padding:18px 22px;border-radius:18px;background:#E8F1FB;color:#163A60;font-size:19px;line-height:1.5}
+.score-big{font-family:'Space Grotesk',sans-serif;font-size:clamp(80px,14vw,150px);line-height:1;color:var(--green)}
+.score-big small{font-size:.4em;color:var(--muted)}
+.msg{margin-top:14px;font-size:17px;font-weight:600}.msg.err{color:var(--red)}.msg.ok{color:var(--green-d)}
+.linkbtn{background:none;border:none;padding:10px 4px;font-weight:700;font-size:16px;color:var(--green-d);text-decoration:underline;min-height:44px}
+/* speak */
+.speak{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;margin-top:20px;align-items:stretch}
+@media (max-width:860px){.speak{grid-template-columns:1fr}}
+.prompt{border-radius:28px;padding:34px;background:linear-gradient(135deg,#16211C,#1F3A2C);color:#fff;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;animation:pop .4s ease-out}
+.prompt .topic{font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,4vw,52px);line-height:1.1;margin-top:10px}
+.prompt .use{display:inline-block;margin-top:18px;padding:8px 16px;border-radius:999px;background:#fff;color:var(--ink);font-weight:700;font-size:18px}
+.prompt .starter{margin-top:16px;font-size:20px;color:#BFF5D4}
+.timer{font-family:'Space Grotesk',sans-serif;font-size:64px;line-height:1}
+.timer.low{color:#FF8A80}
+/* results */
+.lb-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.live{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--green-d)}
+.live i{width:10px;height:10px;border-radius:5px;background:var(--green);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.lb-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin-top:10px;align-items:start}
+@media (max-width:900px){.lb-grid{grid-template-columns:1fr}}
+.pod3{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:14px;align-items:end;margin-top:24px}
+@media (max-width:640px){.pod3{grid-template-columns:1fr}}
+.pcard{border-radius:20px;background:#fff;border:2px solid var(--line);padding:18px;text-align:center}
+.pcard .medal{width:46px;height:46px;border-radius:23px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font:700 22px 'Space Grotesk',sans-serif;color:#fff}
+.pcard .nm{font-weight:700;font-size:22px;word-break:break-word}
+.pcard .sc{font-family:'Space Grotesk',sans-serif;font-size:40px;line-height:1.1}
+.pcard.first{border-color:var(--green);background:#E6F4EC;padding:26px 18px}
+.pcard.first .sc{font-size:54px}
+.lb-list{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.lb-row{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:12px 18px;border-radius:14px;background:#fff;border:1.5px solid var(--line);font-size:20px}
+.lb-row .rk{font-family:'Space Grotesk',sans-serif;color:var(--muted)}
+.lb-row .sc{font-family:'Space Grotesk',sans-serif;font-size:24px}
+.lb-row.me,.pcard.me{border-color:var(--blue)}
+.lb-empty{margin-top:24px;padding:28px;border-radius:20px;background:#fff;border:2px dashed var(--line);font-size:22px;text-align:center;color:var(--muted)}
+.tally{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.tally .t{display:grid;grid-template-columns:1fr 50px;gap:8px;font-size:15px;font-weight:600}
+.tally .bar{grid-column:1 / -1;height:12px;border-radius:6px;background:#E3E9E5;overflow:hidden}
+.tally .bar span{display:block;height:100%;background:var(--green)}
+.foot{margin-top:46px;padding:22px 0 8px;border-top:1.5px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px}
+/* decorations */
+.floaters{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.fl{position:absolute;bottom:-70px;opacity:.13;font-family:'Space Grotesk',sans-serif;font-weight:700;animation:floatUp var(--t,24s) linear var(--d,0s) infinite}
+.fl span{display:inline-block;animation:sway 4s ease-in-out infinite}
+@keyframes floatUp{0%{transform:translateY(0)}100%{transform:translateY(calc(-100vh - 140px))}}
+@keyframes sway{0%,100%{transform:translateX(-14px) rotate(-10deg)}50%{transform:translateX(14px) rotate(10deg)}}
+.scene{position:fixed;left:0;right:0;bottom:0;height:120px;z-index:3;pointer-events:none;overflow:hidden}
+.scene .ground{position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(#7CC46A,#5FA851)}
+.tree{position:absolute;bottom:18px;transform-origin:50% 100%;animation:treeSway 5s ease-in-out infinite}
+@keyframes treeSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.runner{position:absolute;bottom:16px;left:0;transform:translateX(-200px);animation:run var(--t,12s) linear var(--d,0s) infinite}
+.runner.rtl{animation-name:runBack}.runner.rtl > svg{transform:scaleX(-1)}
+@keyframes run{0%{transform:translateX(-200px)}45%{transform:translateX(calc(100vw + 60px))}100%{transform:translateX(calc(100vw + 60px))}}
+@keyframes runBack{0%{transform:translateX(calc(100vw + 60px))}45%{transform:translateX(-200px)}100%{transform:translateX(-200px)}}
+.bob{animation:bob .32s ease-in-out infinite}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.hop{animation:hop .55s ease-in-out infinite}@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.leg{transform-box:fill-box;transform-origin:50% 0;animation:legA .32s ease-in-out infinite}.leg.b{animation-name:legB}
+@keyframes legA{0%,100%{transform:rotate(28deg)}50%{transform:rotate(-28deg)}}@keyframes legB{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(28deg)}}
+.say{position:absolute;bottom:62px;left:46px;padding:4px 10px;border-radius:12px 12px 12px 2px;background:#fff;font:700 13px Inter,sans-serif;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.flyer{position:absolute;top:6px;left:0;transform:translateX(-200px);animation:run var(--t,16s) linear var(--d,0s) infinite}
+.wing{transform-box:fill-box;transform-origin:50% 100%;animation:flap .3s ease-in-out infinite}@keyframes flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.6)}}
+.fx{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.cf{position:absolute;top:-50px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px}
+@media (prefers-reduced-motion: reduce){.floaters,.fx{display:none}.scene *,.bw{animation:none !important}}
+@media (max-width:640px){main{padding:26px 16px 20px}header{padding:12px 16px}.opts{grid-template-columns:1fr}.bigwords{height:220px}.bw.a{font-size:80px}.bw.b{font-size:70px}}
+</style>
+</head>
+<body>
+<div class="floaters" aria-hidden="true" id="floaters"></div>
+<div class="app">
+<header>
+  <button class="brand" data-go="learn" aria-label="So or Such: go to the lesson"><span class="s1">so</span> or <span class="s2">such</span>?</button>
+  <nav class="top" id="nav" aria-label="Sections"></nav>
+</header>
+<main id="main"></main>
+<footer class="foot" style="max-width:1200px;margin:0 auto;padding-left:28px;padding-right:28px;padding-bottom:150px;width:100%">
+  <span>Emphasize qualities using <b class="so">so</b> or <b class="such">such</b></span>
+  <span>Part of the <a href="../" style="color:var(--green-d)">Smoke Killer</a> project</span>
+</footer>
+</div>
+<div class="scene" aria-hidden="true" id="scene"></div>
+<div class="fx" id="fx" aria-hidden="true"></div>
+
+<script>
+// ===================== DATA =====================
+const TOPIC = 'so-such-class-live-5k2m9p';
+const NTFY = 'https://ntfy.sh/' + TOPIC;
+const QS = [
+  { type: 'Choose the word', q: 'The air in the city is ___ polluted.', o: ['so', 'such', 'such a'], a: 0,
+    e: '<b>polluted</b> is an adjective with no noun after it, so we use <b class="so">so</b>: <i>so + adjective</i>.' },
+  { type: 'Choose the word', q: 'Smoke Killer is ___ clever invention!', o: ['so', 'such', 'such a'], a: 2,
+    e: 'There is a singular noun (<b>invention</b>), so we use <b class="such">such a</b> + adjective + noun.' },
+  { type: 'Choose the word', q: 'There are ___ many cars on this street.', o: ['so', 'such', 'such a'], a: 0,
+    e: 'With <b>many, much, few</b> and <b>little</b> we always use <b class="so">so</b>: <i>so many cars, so much smoke</i>.' },
+  { type: 'Choose the word', q: 'It was ___ bad weather that the bus arrived late.', o: ['so', 'such', 'such a'], a: 1,
+    e: '<b>Weather</b> is uncountable, so there is no “a”: <b class="such">such</b> + adjective + uncountable noun.' },
+  { type: 'Choose the word', q: 'The algae grow ___ fast that we harvest them every month.', o: ['so', 'such', 'such a'], a: 0,
+    e: '<b>fast</b> is an adverb here. We use <b class="so">so</b> + adjective or adverb + <b>that</b>.' },
+  { type: 'Find the correct sentence', q: 'Which sentence is correct?', o: ['It was such hot day.', 'It was such a hot day.', 'It was a so hot day.'], a: 1,
+    e: 'With a singular noun we need the article: <b class="such">such a</b> hot day. Never “a so”.' },
+  { type: 'Choose the word', q: 'Clean air is ___ important thing for our health.', o: ['so', 'such a', 'such an'], a: 2,
+    e: '<b>important</b> starts with a vowel sound, so we say <b class="such">such an</b> important thing.' },
+  { type: 'Complete the result', q: 'The smoke was so thick ___ we couldn’t see the buildings.', o: ['that', 'than', 'then'], a: 0,
+    e: 'To show a result we use <b>so … that</b> or <b>such … that</b>.' },
+  { type: 'Find the correct sentence', q: 'Which sentence is correct?', o: ['She speaks such quickly.', 'She speaks so quickly.', 'She speaks such a quick.'], a: 1,
+    e: '<b>quickly</b> is an adverb, and adverbs go with <b class="so">so</b>.' },
+  { type: 'Choose the word', q: 'Our teachers are ___ kind people.', o: ['so', 'such', 'such a'], a: 1,
+    e: '<b>people</b> is plural, so there is no “a”: <b class="such">such</b> + adjective + plural noun.' },
+];
+const RULES_ES = { so: 'so = tan', such: 'such = tan / tal / un(a) … tan', that: 'so/such … that = tan … que' };
+const ADJ = [['smart', 'a'], ['amazing', 'an'], ['dirty', 'a'], ['clean', 'a'], ['important', 'an'], ['beautiful', 'a']];
+const NOUNS = [['machine', 'sing'], ['idea', 'sing'], ['people', 'plural'], ['cities', 'plural'], ['air', 'unc'], ['smoke', 'unc']];
+const SPEAK = [
+  ['Smoke Killer', 'such a … that', 'Smoke Killer is such a …'],
+  ['The traffic in your city', 'so … that', 'The traffic is so …'],
+  ['Your favorite food', 'such', 'It is such …'],
+  ['Your best friend', 'so', 'My best friend is so …'],
+  ['A day at the beach', 'such a … that', 'It was such a …'],
+  ['The air at the bus stop', 'so much / so many', 'There is so much …'],
+  ['Your favorite movie', 'so … that', 'The movie was so …'],
+  ['Your school', 'such', 'It is such …'],
+  ['A rainy day', 'so … that', 'It was so …'],
+  ['Your favorite song', 'such a', 'It is such a …'],
+  ['The view from a rooftop', 'so', 'The view is so …'],
+  ['Your weekend', 'such … that', 'I had such …'],
+];
+// ===================== STATE =====================
+const HASH = { '#play': 'play', '#speak': 'speak', '#results': 'results' };
+const S = { view: HASH[location.hash] || 'learn', adj: 0, noun: 0, qc: {}, speak: 0, sLeft: 30, sTimer: null };
+const P = { draft: '', name: '', id: Math.random().toString(36).slice(2, 10), started: false, i: 0, score: 0, picked: null, ans: [], sent: false, sending: false, err: '' };
+const LB = { entries: [], loaded: false, ok: true, timer: null, last: 0 };
+let ROUND = 0; try { ROUND = +localStorage.getItem('ss-round') || 0; } catch (e) {}
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const VIEWS = [['learn', 'Learn'], ['play', 'Play'], ['speak', 'Speak'], ['results', 'Live results']];
+
+// ===================== LEARN =====================
+function built() {
+  const [a, art] = ADJ[S.adj], [n, kind] = NOUNS[S.noun];
+  const verb = kind === 'plural' ? 'are' : 'is';
+  const subj = kind === 'plural' ? 'They are' : (kind === 'unc' ? 'It is' : 'It’s');
+  const article = kind === 'sing' ? art + ' ' : '';
+  const the = n === 'air' || n === 'smoke' ? 'The ' + n : 'The ' + n;
+  const soS = `${the} ${verb} <b class="so">so</b> ${a}.`;
+  const suchS = `${subj} <b class="such">such ${article}</b>${a} ${n}.`;
+  const that = kind === 'unc'
+    ? `${the} ${verb} <b class="so">so</b> ${a} <b>that</b> everybody talks about it.`
+    : kind === 'plural'
+      ? `${subj} <b class="such">such</b> ${a} ${n} <b>that</b> everybody talks about them.`
+      : `${subj} <b class="such">such ${article}</b>${a} ${n} <b>that</b> everybody talks about it.`;
+  return { soS, suchS, that, note: kind === 'sing' ? `Singular noun → <b class="such">such ${art}</b> (${art === 'an' ? 'vowel sound' : 'consonant sound'})` : kind === 'plural' ? 'Plural noun → <b class="such">such</b> with no “a”' : 'Uncountable noun → <b class="such">such</b> with no “a”' };
+}
+function vLearn() {
+  const b = built();
+  const qc = [
+    ['The movie was ___ boring.', ['so', 'such'], 0],
+    ['It was ___ a long trip.', ['so', 'such'], 1],
+    ['I have ___ much homework!', ['so', 'such'], 0],
+    ['They are ___ good friends.', ['so', 'such'], 1],
+  ];
+  return `<div class="hero">
+    <div>
+      <div class="eyebrow">English grammar · B1</div>
+      <h1>Emphasize qualities with <span class="so">so</span> or <span class="such">such</span></h1>
+      <p class="lead">Both words make a quality stronger. The trick is what comes next: an <b>adjective</b> alone, or a <b>noun</b>.</p>
+      <div class="row" style="margin-top:22px"><button class="btn green" data-go="play">Play the quiz →</button><button class="btn ghost" data-go="speak">Speaking challenge</button></div>
+    </div>
+    <div class="bigwords" aria-hidden="true"><span class="bw a">so</span><span class="bw b">such</span><span class="bw c">…that!</span><span class="bw d">a / an</span></div>
+  </div>
+
+  <section class="sec">
+    <div class="eyebrow">The rules</div><h2>How to use them</h2>
+    <div class="rules">
+      <div class="rule"><span class="tag" style="background:var(--so)">RULE 1</span>
+        <h3><span class="so">so</span> + adjective / adverb</h3>
+        <div class="formula"><span class="chip so">so</span><span class="plus">+</span><span class="chip">adjective / adverb</span></div>
+        <ul class="ex"><li>The air is <b class="so">so</b> dirty.</li><li>Smoke Killer works <b class="so">so</b> quietly.</li></ul>
+        <span class="es">${RULES_ES.so}</span></div>
+      <div class="rule"><span class="tag" style="background:var(--such)">RULE 2</span>
+        <h3><span class="such">such</span> + a/an + adjective + noun</h3>
+        <div class="formula"><span class="chip such">such</span><span class="plus">+</span><span class="chip art">a / an</span><span class="plus">+</span><span class="chip">adjective</span><span class="plus">+</span><span class="chip">singular noun</span></div>
+        <ul class="ex"><li>It’s <b class="such">such a</b> smart machine.</li><li>It’s <b class="such">such an</b> amazing idea.</li></ul>
+        <span class="es">${RULES_ES.such}</span></div>
+      <div class="rule"><span class="tag" style="background:var(--such)">RULE 3</span>
+        <h3><span class="such">such</span> + adjective + plural / uncountable</h3>
+        <div class="formula"><span class="chip such">such</span><span class="plus">+</span><span class="chip">adjective</span><span class="plus">+</span><span class="chip">plural / uncountable noun</span></div>
+        <ul class="ex"><li>They are <b class="such">such</b> kind people.</li><li>It is <b class="such">such</b> clean air.</li></ul>
+        <span class="es">No “a” here!</span></div>
+      <div class="rule"><span class="tag" style="background:var(--so)">RULE 4</span>
+        <h3><span class="so">so</span> many / much / few / little</h3>
+        <div class="formula"><span class="chip so">so</span><span class="plus">+</span><span class="chip">many · much · few · little</span><span class="plus">+</span><span class="chip">noun</span></div>
+        <ul class="ex"><li>There are <b class="so">so</b> many cars.</li><li>There is <b class="so">so</b> much smoke!</li></ul>
+        <span class="es">Not “such many” ✗</span></div>
+      <div class="rule" style="grid-column:1 / -1"><span class="tag" style="background:var(--ink)">RULE 5 · RESULTS</span>
+        <h3>Add <b>that</b> to show the result</h3>
+        <div class="formula"><span class="chip so">so</span><span class="plus">+</span><span class="chip">adjective</span><span class="plus">+</span><span class="chip">that</span><span class="plus">+</span><span class="chip">result</span>
+        <span style="width:24px"></span><span class="chip such">such</span><span class="plus">+</span><span class="chip art">(a/an)</span><span class="plus">+</span><span class="chip">adjective + noun</span><span class="plus">+</span><span class="chip">that</span><span class="plus">+</span><span class="chip">result</span></div>
+        <ul class="ex"><li>The smoke was <b class="so">so</b> thick <b>that</b> we couldn’t see the street.</li><li>It was <b class="such">such a</b> hot day <b>that</b> we stayed inside.</li></ul>
+        <span class="es">${RULES_ES.that}</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">Try it</div><h2>Sentence builder</h2>
+    <p class="lead">Pick an adjective and a noun. Watch how the sentence changes with <span class="so"><b>so</b></span> and <span class="such"><b>such</b></span>.</p>
+    <div class="builder">
+      <div class="card">
+        <b>1. Adjective</b>
+        <div class="pick" role="group" aria-label="Adjective">${ADJ.map(([a], i) => `<button data-adj="${i}" aria-pressed="${S.adj === i}">${a}</button>`).join('')}</div>
+        <b style="display:block;margin-top:18px">2. Noun</b>
+        <div class="pick" role="group" aria-label="Noun">${NOUNS.map(([n], i) => `<button data-noun="${i}" aria-pressed="${S.noun === i}">${n}</button>`).join('')}</div>
+        <p class="hint">${b.note}</p>
+      </div>
+      <div class="out" aria-live="polite">
+        <div class="sent s1"><small>WITH SO (adjective alone)</small>${b.soS}</div>
+        <div class="sent s2"><small>WITH SUCH (adjective + noun)</small>${b.suchS}</div>
+        <div class="sent s3"><small>WITH THAT (result)</small>${b.that}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">Watch out</div><h2>Common mistakes</h2>
+    <div style="overflow-x:auto"><table class="mist">
+      <tr><th>WRONG</th><th>RIGHT</th><th>WHY</th></tr>
+      <tr><td class="bad">It was such hot day.</td><td class="good">It was such a hot day.</td><td>Singular noun needs a/an</td></tr>
+      <tr><td class="bad">The air is such polluted.</td><td class="good">The air is so polluted.</td><td>Adjective alone → so</td></tr>
+      <tr><td class="bad">It was a so good idea.</td><td class="good">It was such a good idea.</td><td>With a noun → such a</td></tr>
+      <tr><td class="bad">There are such many cars.</td><td class="good">There are so many cars.</td><td>many / much → so</td></tr>
+      <tr><td class="bad">It was such a bad weather.</td><td class="good">It was such bad weather.</td><td>Uncountable → no a</td></tr>
+    </table></div>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">Quick check</div><h2>So or such?</h2>
+    <div class="qc">${qc.map(([q, o, a], i) => {
+      const st = S.qc[i];
+      return `<div class="qci"><span>${q.replace('___', '<span class="blank">' + (st !== undefined ? o[st] : '&nbsp;') + '</span>')}</span>
+        ${o.map((w, k) => `<button data-qc="${i}" data-qk="${k}" data-qa="${a}" class="${st === k ? (k === a ? 'ok' : 'no') : ''}">${w}</button>`).join('')}
+        ${st !== undefined ? `<span class="fb" style="color:${st === a ? 'var(--green-d)' : 'var(--red)'}">${st === a ? 'Correct!' : 'Try again'}</span>` : ''}</div>`;
+    }).join('')}</div>
+    <div class="row" style="margin-top:22px"><button class="btn green" data-go="play">Ready? Play the quiz →</button></div>
+  </section>`;
+}
+
+// ===================== PLAY =====================
+function vPlay() {
+  if (!P.started) {
+    return `<div class="eyebrow">Quiz · ${QS.length} questions</div>
+    <h2>Write your name and play</h2>
+    <p class="lead">Choose <span class="so"><b>so</b></span>, <span class="such"><b>such</b></span> or <span class="such"><b>such a/an</b></span>. Your score appears on the big screen.</p>
+    <form class="join" data-form="join">
+      <label for="pname">Your name<input id="pname" maxlength="20" autocomplete="nickname" value="${esc(P.draft)}" placeholder="Type your name"></label>
+      <button class="btn green" type="submit">Start →</button>
+    </form>
+    ${P.err ? `<p class="msg err" role="alert">${esc(P.err)}</p>` : ''}
+    <div class="row" style="margin-top:18px"><button class="linkbtn" data-go="learn">Review the rules first</button><button class="linkbtn" data-go="results">See live results</button></div>`;
+  }
+  if (P.i < QS.length) {
+    const Q = QS[P.i], colors = ['#2B7BD6', '#B5468C', '#E0A23A'], done = P.picked !== null;
+    const qText = Q.q.replace('___', `<span class="blank">${done ? Q.o[Q.a] : '&nbsp;'}</span>`);
+    return `<div class="eyebrow">${esc(P.name)} · Question ${P.i + 1} of ${QS.length} · ${P.score} correct</div>
+    <div class="progress"><span style="width:${(P.i / QS.length) * 100}%"></span></div>
+    <span class="qtype">${Q.type}</span>
+    <p class="big-q">${qText}</p>
+    <div class="opts">${Q.o.map((o, k) => {
+      let c = ''; if (done) c = k === Q.a ? 'right' : (k === P.picked ? 'wrong' : 'dim');
+      return `<button class="opt ${c}" data-pick="${k}" ${done ? 'disabled' : ''}><span class="l" style="background:${colors[k]}">${'ABC'[k]}</span>${o}</button>`;
+    }).join('')}</div>
+    ${done ? `<p class="verdict ${P.picked === Q.a ? 'ok' : 'no'}" role="status">${P.picked === Q.a ? 'Correct! +1' : 'Not quite.'}</p>
+      <div class="explain">${Q.e}</div>
+      <div class="row" style="margin-top:20px"><button class="btn green" data-act="pnext">${P.i === QS.length - 1 ? 'See my result →' : 'Next →'}</button></div>` : ''}`;
+  }
+  const s = P.score, t = QS.length;
+  const msg = s === t ? `You are <b class="such">such a</b> grammar star!` : s >= 7 ? `That was <b class="so">so</b> good!` : s >= 4 ? `You did <b class="such">such a</b> nice job. Keep practicing!` : `Don’t worry, it’s <b class="so">so</b> easy to improve. Review the rules and try again!`;
+  return `<div class="eyebrow">Your result</div>
+  <h2>Well done, ${esc(P.name)}!</h2>
+  <div class="score-big" style="margin-top:10px">${s}<small> / ${t}</small></div>
+  <p class="lead">${msg}</p>
+  ${P.sent ? `<p class="msg ok" role="status">Sent! Look at the big screen.</p><div class="row" style="margin-top:14px"><button class="btn green" data-go="results">See live results →</button></div>`
+  : `<div class="row" style="margin-top:20px"><button class="btn green" data-act="psend" ${P.sending ? 'disabled' : ''}>${P.sending ? 'Sending…' : 'Send my score to the big screen'}</button></div>
+     ${P.err ? `<p class="msg err" role="alert">${esc(P.err)}</p>` : ''}`}
+  <div class="row" style="margin-top:14px"><button class="linkbtn" data-act="again">Play again</button><button class="linkbtn" data-go="speak">Try the speaking challenge</button></div>`;
+}
+async function sendResult() {
+  P.sending = true; P.err = ''; render();
+  try {
+    const body = JSON.stringify({ v: 1, id: P.id, n: P.name, s: P.score, t: QS.length, a: P.ans });
+    const r = await fetch(NTFY, { method: 'POST', body });
+    if (!r.ok) throw new Error(r.status);
+    P.sent = true; setTimeout(() => confetti(40), 100);
+  } catch (e) { P.err = 'Could not send your score. Check your internet connection and try again.'; }
+  P.sending = false; render();
+}
+
+// ===================== SPEAK =====================
+function vSpeak() {
+  const [topic, use, starter] = SPEAK[S.speak];
+  return `<div class="eyebrow">Speaking challenge</div>
+  <h2>Describe it in 30 seconds</h2>
+  <p class="lead">Read the topic, use the structure on the card and make at least two sentences. The class says if you used <span class="so"><b>so</b></span> and <span class="such"><b>such</b></span> correctly.</p>
+  <div class="speak">
+    <div class="prompt" aria-live="polite">
+      <div><div class="eyebrow" style="color:#9FE3BC">Topic ${S.speak + 1} of ${SPEAK.length}</div>
+      <div class="topic">${topic}</div>
+      <span class="use">Use: ${use}</span>
+      <div class="starter">Start with: “${starter}”</div></div>
+      <div class="row" style="margin-top:22px"><button class="btn green" data-act="snew">New topic →</button></div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:18px">
+      <div><b>Timer</b><div class="timer ${S.sLeft <= 5 ? 'low' : ''}" aria-live="polite" style="margin-top:8px">${S.sLeft}s</div></div>
+      <div class="row"><button class="btn" data-act="stimer">${S.sTimer ? 'Pause' : 'Start 30 s'}</button><button class="btn ghost" data-act="sreset">Reset</button></div>
+      <p class="hint">Example: “Smoke Killer is <b class="such">such a</b> clever machine <b>that</b> it turns smoke into oxygen. The air feels <b class="so">so</b> clean!”</p>
+    </div>
+  </div>`;
+}
+
+// ===================== RESULTS =====================
+function cleanEntry(m) {
+  let o; try { o = JSON.parse(m.message); } catch (e) { return null; }
+  if (!o || o.v !== 1 || typeof o.n !== 'string' || typeof o.id !== 'string') return null;
+  const n = o.n.trim().slice(0, 20); if (!n) return null;
+  const t = QS.length, sc = Math.max(0, Math.min(t, Math.round(+o.s || 0)));
+  const a = Array.isArray(o.a) ? o.a.slice(0, t).map(v => v === 1 ? 1 : 0) : [];
+  return { id: o.id.slice(0, 16), n, s: sc, a, time: m.time || 0 };
+}
+async function poll() {
+  try {
+    const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+    const FROM = Math.max(ROUND || 0, Math.floor(d0.getTime() / 1000));
+    const r = await fetch(`${NTFY}/json?poll=1&since=${FROM}`);
+    if (!r.ok) throw new Error(r.status);
+    const by = new Map();
+    (await r.text()).split('\n').forEach(line => {
+      if (!line.trim()) return; let m; try { m = JSON.parse(line); } catch (e) { return; }
+      if (m.event !== 'message' || m.time < FROM) return;
+      const e = cleanEntry(m); if (e) by.set(e.id, e);
+    });
+    const list = [...by.values()].sort((a, b) => b.s - a.s || a.time - b.time);
+    const grew = LB.loaded && list.length > LB.last;
+    Object.assign(LB, { entries: list, loaded: true, ok: true, last: list.length });
+    if (S.view === 'results') { render(); if (grew) confetti(24); }
+  } catch (e) { LB.ok = false; LB.loaded = true; if (S.view === 'results') render(); }
+}
+function startPoll() { if (!LB.timer) { poll(); LB.timer = setInterval(poll, 4000); } }
+function stopPoll() { clearInterval(LB.timer); LB.timer = null; }
+function vResults() {
+  const E = LB.entries, medal = ['#E0A23A', '#9AA6B0', '#C27B45'], t = QS.length;
+  const card = (e, r) => e ? `<div class="pcard ${r === 0 ? 'first' : ''} ${e.id === P.id ? 'me' : ''}"><div class="medal" style="background:${medal[r]}">${r + 1}</div><div class="nm">${esc(e.n)}</div><div class="sc">${e.s}<small style="font-size:.5em;color:var(--muted)">/${t}</small></div></div>` : '<div></div>';
+  const pct = QS.map((q, k) => { const ans = E.filter(e => e.a.length > k); return ans.length ? Math.round(ans.filter(e => e.a[k]).length / ans.length * 100) : null; });
+  const hardest = pct.map((p, k) => [p, k]).filter(x => x[0] !== null).sort((a, b) => a[0] - b[0]).slice(0, 3);
+  return `<div class="lb-head">
+    <div><div class="eyebrow">Live results</div><h2>Who is <span class="such">such a</span> grammar star?</h2></div>
+    <span class="live" aria-live="polite">${LB.ok ? `<i></i>Live · ${E.length} player${E.length === 1 ? '' : 's'}` : '<span style="color:var(--red)">Connection problem, retrying…</span>'}</span>
+  </div>
+  <p class="lead" style="margin-top:8px">Scan the QR code, write your name and play.</p>
+  ${!LB.loaded ? '<div class="lb-empty">Loading results…</div>' : E.length === 0 ? '<div class="lb-empty">No players yet. Be the first one!</div>' : `
+  <div class="lb-grid">
+    <div><div class="pod3">${card(E[1], 1)}${card(E[0], 0)}${card(E[2], 2)}</div>
+    <div class="lb-list">${E.slice(3).map((e, i) => `<div class="lb-row ${e.id === P.id ? 'me' : ''}"><span class="rk">${i + 4}</span><span>${esc(e.n)}</span><span class="sc">${e.s}/${t}</span></div>`).join('')}</div></div>
+    <div class="card"><div class="eyebrow" style="color:var(--ink)">Trickiest questions</div>
+      <div class="tally">${hardest.map(([p, k]) => `<div class="t"><span>${QS[k].q.includes('___') ? QS[k].q.replace('___', QS[k].o[QS[k].a]) : QS[k].o[QS[k].a]}</span><b style="text-align:right">${p}%</b><div class="bar"><span style="width:${p}%;background:${p < 50 ? 'var(--red)' : 'var(--green)'}"></span></div></div>`).join('')}</div>
+      <p class="hint">Percent of the class that got it right. Review these together!</p></div>
+  </div>`}
+  <div class="row" style="margin-top:18px"><button class="linkbtn" data-go="play">Play</button><button class="linkbtn" data-act="newround">Start a new round (clear the screen)</button></div>`;
+}
+
+// ===================== RENDER =====================
+function render() {
+  $('#nav').innerHTML = VIEWS.map(([k, l]) => `<button data-go="${k}" ${S.view === k ? 'aria-current="page"' : ''}>${l}</button>`).join('');
+  $('#main').innerHTML = ({ learn: vLearn, play: vPlay, speak: vSpeak, results: vResults })[S.view]();
+}
+function go(v) {
+  S.view = v; P.err = '';
+  const h = v === 'learn' ? '' : '#' + v;
+  try { history.replaceState(null, '', location.pathname + h); } catch (e) {}
+  if (v === 'results') startPoll(); else stopPoll();
+  if (v !== 'speak') { clearInterval(S.sTimer); S.sTimer = null; }
+  render(); window.scrollTo(0, 0);
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b || b.getAttribute('type') === 'submit') return;
+  if (b.dataset.go) return go(b.dataset.go);
+  if (b.dataset.adj !== undefined) { S.adj = +b.dataset.adj; return render(); }
+  if (b.dataset.noun !== undefined) { S.noun = +b.dataset.noun; return render(); }
+  if (b.dataset.qc !== undefined) { const i = +b.dataset.qc, k = +b.dataset.qk; S.qc[i] = k; render(); if (k === +b.dataset.qa) confetti(10); return; }
+  if (b.dataset.pick !== undefined && P.picked === null) { P.picked = +b.dataset.pick; const ok = P.picked === QS[P.i].a; P.ans[P.i] = ok ? 1 : 0; if (ok) { P.score++; confetti(16); } return render(); }
+  const a = b.dataset.act;
+  if (a === 'pnext') { P.i++; P.picked = null; render(); window.scrollTo(0, 0); return; }
+  if (a === 'psend') { if (!P.sending && !P.sent) sendResult(); return; }
+  if (a === 'again') { Object.assign(P, { started: false, i: 0, score: 0, picked: null, ans: [], sent: false, err: '', id: Math.random().toString(36).slice(2, 10) }); return render(); }
+  if (a === 'newround') { ROUND = Math.floor(Date.now() / 1000); try { localStorage.setItem('ss-round', String(ROUND)); } catch (e) {} LB.entries = []; LB.last = 0; render(); poll(); return; }
+  if (a === 'snew') { let n; do { n = Math.floor(Math.random() * SPEAK.length); } while (n === S.speak && SPEAK.length > 1); S.speak = n; S.sLeft = 30; clearInterval(S.sTimer); S.sTimer = null; return render(); }
+  if (a === 'sreset') { clearInterval(S.sTimer); S.sTimer = null; S.sLeft = 30; return render(); }
+  if (a === 'stimer') {
+    if (S.sTimer) { clearInterval(S.sTimer); S.sTimer = null; }
+    else { if (S.sLeft <= 0) S.sLeft = 30; S.sTimer = setInterval(() => { S.sLeft--; if (S.sLeft <= 0) { S.sLeft = 0; clearInterval(S.sTimer); S.sTimer = null; confetti(20); } if (S.view === 'speak') render(); }, 1000); }
+    return render();
+  }
+});
+document.addEventListener('submit', (e) => {
+  if (e.target.dataset.form !== 'join') return;
+  e.preventDefault();
+  const n = (P.draft || '').trim().slice(0, 20);
+  if (!n) { P.err = 'Please write your name first.'; render(); return; }
+  Object.assign(P, { name: n, started: true, err: '', i: 0, score: 0, picked: null, ans: [], sent: false });
+  render(); window.scrollTo(0, 0);
+});
+document.addEventListener('input', (e) => { if (e.target.id === 'pname') P.draft = e.target.value; });
+window.addEventListener('hashchange', () => { const v = HASH[location.hash] || 'learn'; if (v !== S.view) go(v); });
+
+// ===================== DECORATIONS =====================
+const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FX = $('#fx');
+function confetti(n) {
+  if (REDUCED || !FX.animate) return;
+  const W = innerWidth, H = innerHeight, words = ['so!', 'such!', 'so', 'such a', '★'];
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('div'); c.className = 'cf';
+    c.textContent = words[i % words.length];
+    c.style.color = ['#2B7BD6', '#B5468C', '#2F9E5B', '#E0A23A'][i % 4];
+    c.style.left = Math.random() * W + 'px'; FX.appendChild(c);
+    const an = c.animate([{ transform: 'translate(0,0) rotate(0deg)' }, { transform: `translate(${Math.random() * 160 - 80}px, ${H + 90}px) rotate(${Math.random() * 540 - 270}deg)` }],
+      { duration: 2200 + Math.random() * 1500, delay: Math.random() * 500, easing: 'cubic-bezier(.3,.1,.6,1)', fill: 'forwards' });
+    an.onfinish = () => c.remove();
+  }
+}
+(function floaters() {
+  const words = [['so', '#2B7BD6', 34], ['such', '#B5468C', 30], ['that', '#16211C', 24], ['a / an', '#E0A23A', 22], ['so many', '#2B7BD6', 22], ['such a', '#B5468C', 26]];
+  let h = '';
+  for (let i = 0; i < 12; i++) { const [w, c, s] = words[i % words.length]; h += `<span class="fl" style="left:${(i * 8.3 + 2) % 98}%;--t:${22 + (i * 3) % 12}s;--d:${-i * 2.3}s;color:${c};font-size:${s}px"><span>${w}</span></span>`; }
+  $('#floaters').innerHTML = h;
+})();
+(function scene() {
+  const TREE = (x, d, c) => `<svg class="tree" style="left:${x}%;animation-delay:${d}s" width="40" height="58" viewBox="0 0 44 64"><rect x="19" y="38" width="6" height="26" fill="#7A5A3C"/><circle cx="22" cy="26" r="18" fill="${c}"/><circle cx="13" cy="32" r="10" fill="${c}"/><circle cx="31" cy="32" r="10" fill="${c}"/></svg>`;
+  const DOG = `<svg width="92" height="62" viewBox="0 0 92 62"><g class="bob"><path d="M14 26c-8-6-10-14-6-18" stroke="#7A4A22" stroke-width="5" fill="none" stroke-linecap="round"/><rect class="leg" x="24" y="34" width="6" height="18" rx="3" fill="#7A4A22"/><rect class="leg b" x="33" y="34" width="6" height="18" rx="3" fill="#6A3E1C"/><rect class="leg b" x="54" y="34" width="6" height="18" rx="3" fill="#7A4A22"/><rect class="leg" x="62" y="34" width="6" height="18" rx="3" fill="#6A3E1C"/><ellipse cx="45" cy="30" rx="28" ry="12" fill="#9C6430"/><circle cx="74" cy="18" r="11" fill="#9C6430"/><ellipse cx="85" cy="21" rx="7" ry="5" fill="#B7834F"/><path d="M68 9c-5 2-6 10-2 14" fill="#5A3416"/><circle cx="77" cy="15" r="1.8" fill="#16211C"/><circle cx="91" cy="20" r="2.2" fill="#16211C"/></g></svg>`;
+  const CAT = `<svg width="80" height="58" viewBox="0 0 80 58"><g class="bob"><path d="M12 28c-6-10-4-22 2-24" stroke="#D9822B" stroke-width="4.5" fill="none" stroke-linecap="round"/><rect class="leg" x="20" y="32" width="5" height="16" rx="2.5" fill="#D9822B"/><rect class="leg b" x="28" y="32" width="5" height="16" rx="2.5" fill="#C0701F"/><rect class="leg b" x="46" y="32" width="5" height="16" rx="2.5" fill="#D9822B"/><rect class="leg" x="53" y="32" width="5" height="16" rx="2.5" fill="#C0701F"/><ellipse cx="38" cy="28" rx="23" ry="10" fill="#EE9A3E"/><circle cx="63" cy="20" r="10" fill="#EE9A3E"/><path d="M56 13l2-10 6 7zM66 11l5-8 2 10z" fill="#D9822B"/><circle cx="66" cy="18" r="1.6" fill="#16211C"/></g></svg>`;
+  const RABBIT = `<svg width="70" height="64" viewBox="0 0 70 64"><g class="hop"><ellipse cx="30" cy="44" rx="19" ry="13" fill="#E9E4DC"/><circle cx="11" cy="42" r="5" fill="#fff"/><circle cx="50" cy="33" r="10" fill="#E9E4DC"/><ellipse cx="46" cy="14" rx="3.6" ry="12" fill="#E9E4DC" transform="rotate(-12 46 14)"/><ellipse cx="54" cy="14" rx="3.6" ry="12" fill="#E9E4DC" transform="rotate(10 54 14)"/><circle cx="54" cy="31" r="1.6" fill="#16211C"/></g></svg>`;
+  const BIRD = `<svg width="54" height="34" viewBox="0 0 54 34"><path class="wing" d="M24 16 10 4l18 8z" fill="#2B7BD6"/><ellipse cx="28" cy="18" rx="14" ry="7" fill="#3D8FE8"/><circle cx="41" cy="14" r="6" fill="#3D8FE8"/><path d="M46 14l7 2-7 2z" fill="#F0A33B"/><circle cx="43" cy="12.5" r="1.3" fill="#16211C"/><path class="wing" d="M26 16 34 2l-2 14z" fill="#2B7BD6"/></svg>`;
+  $('#scene').innerHTML = [[3, 0, '#4F8F4A'], [20, 1.2, '#5DA055'], [41, .6, '#4F8F4A'], [63, 1.8, '#5DA055'], [84, .9, '#4F8F4A'], [96, 2.2, '#5DA055']].map(t => TREE(...t)).join('') +
+    '<div class="ground"></div>' +
+    `<div class="runner" style="--t:13s;--d:2s"><span class="say">so fast!</span>${DOG}</div>` +
+    `<div class="runner rtl" style="--t:15s;--d:9s"><span class="say" style="left:10px">such a hop!</span>${RABBIT}</div>` +
+    `<div class="runner" style="--t:12s;--d:15s"><span class="say" style="left:30px">so cute</span>${CAT}</div>` +
+    `<div class="flyer" style="--t:18s;--d:5s">${BIRD}</div>`;
+})();
+if (S.view === 'results') startPoll();
+render();
+</script>
+</body>
+</html>
